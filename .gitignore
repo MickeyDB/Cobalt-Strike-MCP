@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Testing
+coverage/
+*.test.js
+test-*.js
+*-test.js
+
+# Security
+*.pem
+*.key
+*.cert
+*.crt
+
+# Temporary files
+*.tmp
+*.temp
+api-analysis.json
+COMPREHENSIVE_TEST_RESULTS.*
+
