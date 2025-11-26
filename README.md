@@ -3,6 +3,9 @@
 Model Context Protocol server for managing Cobalt Strike operations through natural language commands.
 Currently only tested with Cursor and Claude on Windows
 
+<img width="500" height="1089" alt="image" src="https://github.com/user-attachments/assets/3150c2eb-9360-4db3-ae3d-4543796f576e" />
+
+
 ## Prerequisites
 
 - Node.js 18.0.0 or higher
