@@ -1,6 +1,7 @@
 # Cobalt Strike MCP Server
 
 Model Context Protocol server for managing Cobalt Strike operations through natural language commands.
+Currently only tested with Cursor and Claude on Windows
 
 ## Prerequisites
 
@@ -26,21 +27,6 @@ Install the package globally to make the `cobaltstrike-mcp` command available sy
 npm install -g .
 ```
 
-**Command Prompt:**
-```cmd
-npm install -g .
-```
-
-#### Local Installation
-
-For local development:
-
-**PowerShell/Command Prompt:**
-```powershell
-npm install
-npm run build
-```
-
 ### macOS/Linux Installation
 
 #### Global Installation (Recommended)
@@ -49,15 +35,6 @@ Install the package globally to make the `cobaltstrike-mcp` command available sy
 
 ```bash
 npm install -g .
-```
-
-#### Local Installation
-
-For local development:
-
-```bash
-npm install
-npm run build
 ```
 
 ## Configuration
@@ -138,40 +115,6 @@ Cursor supports MCP servers through its settings. To configure this MCP server i
 }
 ```
 
-**Alternative: Manual Configuration File**
-
-You can also manually edit Cursor's MCP configuration file:
-
-**macOS**: `~/Library/Application Support/Cursor/User/globalStorage/mcp.json`
-**Windows**: `%APPDATA%\Cursor\User\globalStorage\mcp.json`
-**Linux**: `~/.config/Cursor/User/globalStorage/mcp.json`
-
-**If using local installation** (not globally installed), use the full path:
-
-**Windows:**
-```json
-{
-  "mcpServers": {
-    "cobaltstrike": {
-      "command": "node",
-      "args": ["C:\\Users\\localuser\\Downloads\\cobaltstrike-mcp\\dist\\index.js"]
-    }
-  }
-}
-```
-
-**macOS/Linux:**
-```json
-{
-  "mcpServers": {
-    "cobaltstrike": {
-      "command": "node",
-      "args": ["/path/to/cobaltstrike-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
 4. **Restart Cursor** after making changes to the configuration.
 
 ### Available Tools
@@ -194,44 +137,10 @@ You can also manually edit Cursor's MCP configuration file:
 - `create_listener` - Create a new listener (HTTP, HTTPS, DNS, SMB, etc.)
 - `delete_listener` - Delete/remove a listener from the teamserver
 
-## Example Usage
-
-### List all beacons
-```
-List all active beacons
-```
-
-### Execute a command on a beacon
-```
-Execute "whoami" on beacon abc123
-```
-
-### Create a listener
-```
-Create an HTTP listener named "test" on port 8080
-```
-
-### Get beacon output
-```
-Get the output from beacon abc123
-```
-
 ## Cobalt Strike REST API
 
 This MCP server interacts with the Cobalt Strike REST API. For detailed API documentation, see:
 - [Cobalt Strike REST API Documentation](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/api/index.html)
-
-### Common API Endpoints Used
-
-- `GET /api/v1/version` - Get teamserver version
-- `GET /api/v1/info` - Get teamserver information
-- `GET /api/v1/beacons` - List all beacons
-- `GET /api/v1/beacons/{id}` - Get beacon details
-- `POST /api/v1/beacons/{id}/command` - Execute command on beacon
-- `GET /api/v1/beacons/{id}/output` - Get beacon output
-- `GET /api/v1/listeners` - List all listeners
-- `POST /api/v1/listeners` - Create a listener
-- `DELETE /api/v1/listeners/{id}` - Delete a listener
 
 ## Security Considerations
 
@@ -242,52 +151,6 @@ This MCP server interacts with the Cobalt Strike REST API. For detailed API docu
 - SSL certificate verification can be disabled for testing (not recommended for production)
 - All operations are logged by the Cobalt Strike teamserver
 - Use with appropriate authorization and in compliance with applicable laws
-
-## Troubleshooting
-
-### Connection Issues
-
-1. **Verify REST API is enabled**: Ensure the Cobalt Strike REST API server is running
-2. **Check URL and credentials**: Verify the teamserver URL, username, and password are correct
-3. **Test connection**: Use the `test_connection` tool to verify connectivity
-4. **SSL issues**: If using self-signed certificates, disable SSL verification during setup
-
-### Configuration Problems
-
-1. **Re-run setup**: Run `cobaltstrike-mcp --setup` to reconfigure
-2. **Check config file**: 
-   - **Windows**: Verify `%USERPROFILE%\.cobaltstrike-mcp\config.json` exists and is valid
-   - **macOS/Linux**: Verify `~/.cobaltstrike-mcp/config.json` exists and is valid
-3. **Check keyring**: 
-   - **Windows**: Check Windows Credential Manager for "cobaltstrike-mcp" entries
-   - **macOS**: Check Keychain Access
-   - **Linux**: Check your system keyring (GNOME Keyring, KWallet, etc.)
-
-### Common Errors
-
-- **"Configuration not found"**: Run `cobaltstrike-mcp --setup`
-- **"Connection failed"**: Check teamserver URL, network connectivity, and REST API status
-- **"Authentication failed"**: Verify username and password are correct
-
-## Development
-
-### Building
-
-```bash
-npm run build
-```
-
-### Development Mode
-
-```bash
-npm run dev
-```
-
-### Watch Mode
-
-```bash
-npm run watch
-```
 
 ## License
 
